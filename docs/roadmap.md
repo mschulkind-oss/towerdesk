@@ -18,13 +18,13 @@ Settle the irreversible identity and technology decisions first so downstream sc
 
 - Project name settled as **Telltale** (selected from the [naming brainstorm](brainstorm/naming.md)).
 - Ratify the [charter](charter.md), [operating principles](operating-principles.md), and [glossary](glossary.md).
-- Complete comparative research on cross-platform native-feeling UI frameworks covering Linux, macOS, Windows, Web/PWA, Android, and iOS, weighing shared-core plus native shells against unified toolkits.
+- Complete comparative research on cross-platform native-feeling UI frameworks covering Linux, macOS, Windows, Web/PWA, Android, and iOS, weighing shared-core plus native shells against unified toolkits — **complete** ([UI framework research](research/ui-frameworks-native-2026/summary.md): Shared-Core Daemon + Phased Native Shells).
 
 ## Phase 1 — Core Architecture, Plugin Contract & Approval Provenance
 
 Define the public seams before building multiple clients or providers, following `extension-point-design`.
 
-- Author the architecture design document grounded in the Phase 0 UI framework decision.
+- Author the [architecture design](design/architecture.md) grounded in the Phase 0 UI framework decision.
 - Specify the generic [Provider Plugin](glossary.md#provider-plugin) contract (capabilities, health states, event streams, actions).
 - Specify the [Authoritative Approval](glossary.md#authoritative-approval) provenance flow ensuring one human click produces a verifiable [Execution Mandate](glossary.md#execution-mandate).
 - Stand up the shared core and reference local/web server supporting [Separable Deployment](glossary.md#separable-deployment).
