@@ -1,0 +1,17 @@
+# Generic contributor dev-environment config.
+# Machine-specific overrides (mounts, env, ports, loopholes) belong in
+# yolo-jail.local.toml (gitignored and auto-merged over this file).
+[install]
+nix = [
+  "just", # Universal task runner (check, check-ci, docs-check, done)
+]
+
+[install.mise]
+java = "temurin-17"    # Java 17 required by android/app/build.gradle.kts
+android-sdk = "latest" # Provides sdkmanager and ANDROID_HOME for Android SDK 35
+
+[security]
+blocked_tools = [
+  { name = "grep", message = "Use 'rg' (ripgrep) for faster searching.", suggestion = "rg <pattern>" },
+  { name = "find", message = "Use 'fd' for faster file finding." },
+]

@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: "Commit SHA to verify"
+        required: false
+        type: string
+
+concurrency:
+  group: ${{ github.event_name == 'workflow_dispatch' && inputs.sha != '' && format('CI-release-{0}', inputs.sha) || format('CI-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.sha || github.sha }}
+
+      - uses: extractions/setup-just@v2
+
+      - name: Run read-only gate
+        run: just check-ci

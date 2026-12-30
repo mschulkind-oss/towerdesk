@@ -1,0 +1,5 @@
+# Additional language toolchains will be pinned here once Phase 0 UI framework research settles.
+[tools]
+just = "latest"
+java = "temurin-17"
+android-sdk = "latest"

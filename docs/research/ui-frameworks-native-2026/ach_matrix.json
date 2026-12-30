@@ -1,0 +1,552 @@
+{
+  "schema_version": "2.0",
+  "item_id": "ui-frameworks-native-2026",
+  "node": "4_ach_and_grade_adjudication",
+  "generated_at": "2026-12-30T08:15:00Z",
+  "methodology": {
+    "framework": "Analysis of Competing Hypotheses (Heuer ACH)",
+    "scoring_scale": {
+      "++": "Strongly consistent / directly supports hypothesis",
+      "+": "Consistent with hypothesis",
+      "0": "Neutral or not applicable",
+      "-": "Inconsistent / creates friction or trade-off against hypothesis",
+      "--": "Strongly inconsistent / direct falsifier or hard exclusion trigger"
+    },
+    "ranking_rule": "Falsification-first: rank hypotheses by fewest strong inconsistencies (--) and hard exclusion violations, then weigh mild inconsistencies (-) against linchpin assumptions (LA-1..LA-5). Non-diagnostic evidence is explicitly tagged and excluded from separating surviving hypotheses."
+  },
+  "hypotheses": [
+    {
+      "id": "H5",
+      "name": "Pragmatic Shared-Core Daemon + Phased Hybrid Native Shells",
+      "initial_prior": 0.22,
+      "posterior_probability": 0.62,
+      "verdict": "recommended",
+      "inconsistency_counts": {
+        "strong_inconsistencies": 0,
+        "mild_inconsistencies": 2
+      },
+      "consistency_counts": {
+        "strong_consistencies": 11,
+        "mild_consistencies": 5
+      },
+      "adjudication_rationale": "Zero hard falsifiers. Only architecture that satisfies all 6 targets, Linux Wayland + AT-SPI2 ergonomics (LA-1), fast DOM-native self-hosted Web/PWA over Tailscale HTTPS (LA-2), 100% flapboard/android/ salvage (LA-3), Apache-2.0 compatibility (LA-5), and Separable Deployment (local-only, web-only, phone-only) while containing solo-maintainer risk (LA-4) via phased delivery (Tier 1: Web/PWA + Android Compose; Tier 2: Linux GTK4/Libadwaita -> macOS/iOS SwiftUI -> Windows WinUI 3)."
+    },
+    {
+      "id": "H1",
+      "name": "Shared-Core Daemon/Library + Full Native Shells per Platform (Unphased)",
+      "initial_prior": 0.20,
+      "posterior_probability": 0.16,
+      "verdict": "viable_end_state_subsumed",
+      "inconsistency_counts": {
+        "strong_inconsistencies": 1,
+        "mild_inconsistencies": 2
+      },
+      "consistency_counts": {
+        "strong_consistencies": 10,
+        "mild_consistencies": 4
+      },
+      "adjudication_rationale": "Maximizes native fidelity on every OS and salvages flapboard/android/, but building and maintaining 5 simultaneous thick native UI codebases fails LA-4 solo-maintainer velocity and CI ergonomics. Subsumed as the long-term phased end-state of H5 rather than a standalone v1 commitment."
+    },
+    {
+      "id": "H3",
+      "name": "Self-Hosted Web/PWA Core + Thin Native Desktop WebView Shell (Tauri v2 / Wails v3 / Electron) + Native Android",
+      "initial_prior": 0.18,
+      "posterior_probability": 0.11,
+      "verdict": "weakened_interim_only",
+      "inconsistency_counts": {
+        "strong_inconsistencies": 2,
+        "mild_inconsistencies": 3
+      },
+      "consistency_counts": {
+        "strong_consistencies": 5,
+        "mild_consistencies": 5
+      },
+      "adjudication_rationale": "Lowest desktop+web maintenance cost and preserves Web/PWA + Android Compose salvage, but Linux WebKitGTK NVIDIA/Wayland DMA-BUF blank-screen/Error 71 crashes (Tauri v2 / Wails v3) or Electron's 100-300 MB+ RAM footprint undermine the genuinely-native Linux daily-driver bar (LA-1). Viable only as an optional interim desktop wrapper if native desktop shells are deferred."
+    },
+    {
+      "id": "H2",
+      "name": "Kotlin Multiplatform (KMP) + Compose Multiplatform (CMP) Unified Core & UI",
+      "initial_prior": 0.22,
+      "posterior_probability": 0.08,
+      "verdict": "falsified_as_unified",
+      "inconsistency_counts": {
+        "strong_inconsistencies": 2,
+        "mild_inconsistencies": 4
+      },
+      "consistency_counts": {
+        "strong_consistencies": 5,
+        "mild_consistencies": 3
+      },
+      "adjudication_rationale": "Strongest direct flapboard/android/ reuse and stable iOS (1.8.0+) + JBR WLToolkit Wayland sharpness, but falsified as a unified 6-platform UI by two hard gaps: (1) official Linux Desktop accessibility is 'Not currently supported' (violating LA-1), and (2) CMP Web compiles to monolithic 15-19 MB canvas-Wasm without native browser Ctrl+F or DOM selection (violating LA-2). KMP (logic-only) remains salvageable for mobile offline-outbox sharing."
+    },
+    {
+      "id": "H4",
+      "name": "Unified Custom-Rendered Cross-Platform Toolkit (Flutter, Avalonia 12, Qt 6, Slint, Iced, GPUI, egui, .NET MAUI)",
+      "initial_prior": 0.14,
+      "posterior_probability": 0.02,
+      "verdict": "excluded_or_dominated",
+      "inconsistency_counts": {
+        "strong_inconsistencies": 6,
+        "mild_inconsistencies": 2
+      },
+      "consistency_counts": {
+        "strong_consistencies": 2,
+        "mild_consistencies": 3
+      },
+      "adjudication_rationale": "Every member fails at least one hard exclusion criterion or core linchpin: Qt 6 (iOS LGPLv3 static-linking trap) and Slint (GPLv3 OSS tier) fail LA-5; Iced, GPUI, egui, and .NET MAUI fail 6-platform coverage; Flutter and Avalonia 12 (MIT + AT-SPI2) still ship canvas-Wasm Web payloads (failing LA-2) and discard flapboard/android/ (failing LA-3)."
+    },
+    {
+      "id": "H6",
+      "name": "Native-Widget Bridge Toolkits (React Native + RNW/RNM/Web or Skip)",
+      "initial_prior": 0.04,
+      "posterior_probability": 0.01,
+      "verdict": "excluded",
+      "inconsistency_counts": {
+        "strong_inconsistencies": 4,
+        "mild_inconsistencies": 2
+      },
+      "consistency_counts": {
+        "strong_consistencies": 1,
+        "mild_consistencies": 1
+      },
+      "adjudication_rationale": "Triggered hard platform-coverage exclusion criteria: React Native has no official Linux desktop target; Skip (despite pivoting to Apache-2.0) targets iOS and Android only with zero Linux, macOS, Windows, or Web/PWA support."
+    }
+  ],
+  "evidence_matrix": [
+    {
+      "evidence_id": "E-01",
+      "dimension": "Shared-core architecture & Separable Deployment",
+      "summary": "Standalone HTTP+SSE core daemon (Go/Rust) cleanly separates local-only, web-only (bertha), and phone-only modes without duplicating provider plugins or approval provenance; Rust UniFFI supports production Swift/Kotlin async FFI (Android 15+ needs 16KB ELF alignment).",
+      "citations": ["CIT-01", "CIT-28", "CIT-42"],
+      "diagnosticity": "high",
+      "scores": { "H1": "++", "H2": "0", "H3": "+", "H4": "-", "H5": "++", "H6": "-" }
+    },
+    {
+      "evidence_id": "E-02",
+      "dimension": "Linux Desktop Accessibility (AT-SPI2)",
+      "summary": "Compose Multiplatform Desktop Linux accessibility is officially 'Not currently supported', whereas GTK4/Libadwaita and Avalonia 12 provide native AT-SPI2 and Electron provides Chromium AT-SPI2.",
+      "citations": ["CIT-29", "CIT-03", "CIT-40", "CIT-20"],
+      "diagnosticity": "high",
+      "scores": { "H1": "++", "H2": "--", "H3": "+", "H4": "+", "H5": "++", "H6": "--" }
+    },
+    {
+      "evidence_id": "E-03",
+      "dimension": "Linux Wayland, NVIDIA & DMA-BUF Stability",
+      "summary": "Tauri v2 / WebKitGTK exhibits blank screens and Wayland Error 71 crashes on NVIDIA drivers requiring WEBKIT_DISABLE_DMABUF_RENDERER=1 and __NV_DISABLE_EXPLICIT_SYNC=1; Wails v3 auto-disables DMABUF on NVIDIA; GTK4/Libadwaita runs native Wayland cleanly.",
+      "citations": ["CIT-37", "CIT-11", "CIT-13", "CIT-38", "CIT-03"],
+      "diagnosticity": "high",
+      "scores": { "H1": "++", "H2": "+", "H3": "--", "H4": "+", "H5": "++", "H6": "--" }
+    },
+    {
+      "evidence_id": "E-04",
+      "dimension": "Linux Wayland Fractional Scaling (JBR WLToolkit & Electron Ozone)",
+      "summary": "JBR WLToolkit (-Dawt.toolkit.name=WLToolkit) fixes CMP Desktop fractional-scaling blur and ELECTRON_OZONE_PLATFORM_HINT=auto fixes Electron blur, removing blur as a sole disqualifier for H2/H3.",
+      "citations": ["CIT-30", "CIT-39"],
+      "diagnosticity": "medium",
+      "scores": { "H1": "++", "H2": "+", "H3": "+", "H4": "+", "H5": "++", "H6": "0" }
+    },
+    {
+      "evidence_id": "E-05",
+      "dimension": "Linux NixOS Packaging & Reproducibility",
+      "summary": "GTK4 packages cleanly via nixpkgs wrapGAppsHook4; Tauri needs cargo-tauri + webkitgtk_4_1 + DMABUF env wrappers; CMP Desktop requires autoPatchelfHook/nix-ld for prebuilt libskiko-linux-x64.so; Flutter needs writableTmpDir/FHS hooks.",
+      "citations": ["CIT-31", "CIT-08"],
+      "diagnosticity": "medium",
+      "scores": { "H1": "++", "H2": "-", "H3": "-", "H4": "-", "H5": "++", "H6": "--" }
+    },
+    {
+      "evidence_id": "E-06",
+      "dimension": "Linux System Tray & Wayland Portals",
+      "summary": "GTK4 removed GtkStatusIcon so Linux tray requires StatusNotifierItem (SNI) / libayatana-appindicator over D-Bus; global shortcuts and notifications route through XDG Desktop Portals (GlobalShortcuts, Notification). Electron has built-in SNI Tray.",
+      "citations": ["CIT-02", "CIT-32", "CIT-14"],
+      "diagnosticity": "medium",
+      "scores": { "H1": "+", "H2": "-", "H3": "+", "H4": "-", "H5": "+", "H6": "--" }
+    },
+    {
+      "evidence_id": "E-07",
+      "dimension": "Windows System Tray Ergonomics (WinUI 3 Gap)",
+      "summary": "WinUI 3 / Windows App SDK still lacks a built-in first-party NotifyIcon system tray API, requiring Win32 P/Invoke or community H.NotifyIcon.WinUI wrappers.",
+      "citations": ["CIT-04"],
+      "diagnosticity": "low",
+      "scores": { "H1": "-", "H2": "0", "H3": "+", "H4": "0", "H5": "-", "H6": "0" }
+    },
+    {
+      "evidence_id": "E-08",
+      "dimension": "Self-Hosted Web/PWA Payload & Browser Ergonomics (Canvas/Wasm vs HTML DOM)",
+      "summary": "CMP Web (~15-19 MB Wasm), Avalonia Wasm (~10-15 MB Brotli), and Flutter Wasm (Skwasm/CanvasKit) render onto HTML <canvas>, degrading native Ctrl+F, text selection, cold TTI, and DOM screen readers compared to native HTML/CSS/TS.",
+      "citations": ["CIT-33", "CIT-34", "CIT-07", "CIT-40"],
+      "diagnosticity": "high",
+      "scores": { "H1": "++", "H2": "--", "H3": "++", "H4": "--", "H5": "++", "H6": "0" }
+    },
+    {
+      "evidence_id": "E-09",
+      "dimension": "iOS Standalone Web/PWA Viability (Home Screen Push & ITP Exemption)",
+      "summary": "Safari 16.4+ supports W3C Web Push (via APNs) and Badging API for Home Screen PWAs in an isolated container exempt from 7-day ITP eviction, making a self-hosted PWA over Tailscale HTTPS a viable Tier-1 iOS client before native SwiftUI.",
+      "citations": ["CIT-26", "CIT-25"],
+      "diagnosticity": "high",
+      "scores": { "H1": "+", "H2": "0", "H3": "++", "H4": "-", "H5": "++", "H6": "-" }
+    },
+    {
+      "evidence_id": "E-10",
+      "dimension": "flapboard/android/ Salvage Economics",
+      "summary": "Local project context confirms flapboard/android/ (:core Kotlin API/outbox + :app Jetpack Compose screens) is slated for Phase 2 migration. Keeping native Jetpack Compose on Android preserves 100% of this investment; Flutter, Avalonia, Slint, Tauri mobile, and RN discard it.",
+      "citations": ["CIT-28", "CIT-05", "CIT-10"],
+      "diagnosticity": "high",
+      "scores": { "H1": "++", "H2": "++", "H3": "+", "H4": "--", "H5": "++", "H6": "--" }
+    },
+    {
+      "evidence_id": "E-11",
+      "dimension": "Compose Multiplatform iOS Maturity & Overhead",
+      "summary": "CMP 1.8.0+ iOS is Stable with VoiceOver, tuned scroll rubber-banding, and UIKit/SwiftUI interop (~150ms touch disambiguation), but adds ~9-20 MB Skiko/Kotlin-Native binary overhead and higher RSS than pure SwiftUI.",
+      "citations": ["CIT-05", "CIT-06", "CIT-35", "CIT-36"],
+      "diagnosticity": "medium",
+      "scores": { "H1": "+", "H2": "+", "H3": "0", "H4": "0", "H5": "+", "H6": "0" }
+    },
+    {
+      "evidence_id": "E-12",
+      "dimension": "Electron Memory & Desktop-Only Footprint",
+      "summary": "Electron (v45-v46 in 2026) delivers mature tray/menus/accessibility and Wayland Ozone, but consumes ~100-300 MB+ idle RAM, ~80-150 MB+ bundles, and has no mobile target.",
+      "citations": ["CIT-14", "CIT-15", "CIT-39"],
+      "diagnosticity": "medium",
+      "scores": { "H1": "+", "H2": "0", "H3": "-", "H4": "0", "H5": "+", "H6": "0" }
+    },
+    {
+      "evidence_id": "E-13",
+      "dimension": "Tauri v2 & Wails v3 Mobile Coverage & Fidelity",
+      "summary": "Wails v3.0.0/v3.2.0 is strictly desktop-only (no Android/iOS). Tauri v2 supports mobile via OS WebViews rather than native Jetpack Compose/SwiftUI, sacrificing native mobile feel and discarding flapboard/android/ UI.",
+      "citations": ["CIT-10", "CIT-12", "CIT-13", "CIT-38"],
+      "diagnosticity": "high",
+      "scores": { "H1": "++", "H2": "++", "H3": "--", "H4": "0", "H5": "++", "H6": "0" }
+    },
+    {
+      "evidence_id": "E-14",
+      "dimension": "OSS Licensing Compatibility with Apache-2.0 (Qt 6 & Slint)",
+      "summary": "Qt 6 defaults to static linking on iOS, creating LGPLv3 relinking obligations incompatible with App Store distribution without a paid commercial license. Slint's OSS tier is GPLv3 (copyleft contagion on distributed Apache-2.0 binaries); its Royalty-Free tier is for proprietary apps.",
+      "citations": ["CIT-21", "CIT-17", "CIT-27"],
+      "diagnosticity": "high",
+      "scores": { "H1": "++", "H2": "++", "H3": "++", "H4": "--", "H5": "++", "H6": "+" }
+    },
+    {
+      "evidence_id": "E-15",
+      "dimension": "Rust GUI Toolkits (Iced, GPUI, egui) Mobile & Accessibility Gaps",
+      "summary": "Iced 0.14.0 explicitly omits Android/iOS; GPUI has experimental iOS and no mature Android or screen-reader accessibility; egui has non-native mobile touch physics and canvas-only Web accessibility.",
+      "citations": ["CIT-18", "CIT-19", "CIT-20"],
+      "diagnosticity": "high",
+      "scores": { "H1": "0", "H2": "0", "H3": "0", "H4": "--", "H5": "0", "H6": "0" }
+    },
+    {
+      "evidence_id": "E-16",
+      "dimension": ".NET MAUI & React Native Linux Desktop Exclusion",
+      "summary": "Both .NET MAUI and React Native (RNW/RNM) officially lack a first-party Linux desktop target, directly triggering exclusion criteria.",
+      "citations": ["CIT-24", "CIT-16"],
+      "diagnosticity": "high",
+      "scores": { "H1": "0", "H2": "0", "H3": "0", "H4": "--", "H5": "0", "H6": "--" }
+    },
+    {
+      "evidence_id": "E-17",
+      "dimension": "Skip Platform Coverage Exclusion",
+      "summary": "Skip targets iOS and Android only, lacking Linux desktop, macOS/Windows desktop, and self-hosted Web/PWA targets.",
+      "citations": ["CIT-09", "CIT-41"],
+      "diagnosticity": "high",
+      "scores": { "H1": "0", "H2": "0", "H3": "0", "H4": "0", "H5": "0", "H6": "--" }
+    },
+    {
+      "evidence_id": "E-18",
+      "dimension": "Solo-Maintainer Multi-Shell Maintenance Surface (LA-4)",
+      "summary": "Building 4-5 simultaneous thick native UI codebases multiplies layout, state, and CI/cross-build overhead (H1). Phasing delivery (Tier 1: Web/PWA + Android Compose; Tier 2: native desktop/iOS over a single daemon-projected view-model API) mitigates this for H5.",
+      "citations": ["CIT-28", "CIT-01", "CIT-03", "CIT-04"],
+      "diagnosticity": "high",
+      "scores": { "H1": "--", "H2": "+", "H3": "++", "H4": "+", "H5": "-", "H6": "0" }
+    },
+    {
+      "evidence_id": "E-19",
+      "dimension": "Avalonia 12 Native Linux AT-SPI2 vs. Custom Skia Widgets",
+      "summary": "Avalonia 12 adds native Linux AT-SPI2 and MIT licensing (paid Accelerate/XPF optional), elevating it above CMP Desktop on Linux a11y, but custom Skia widgets, 10-15 MB Wasm, and zero Android Compose salvage keep H4 dominated.",
+      "citations": ["CIT-22", "CIT-23", "CIT-40"],
+      "diagnosticity": "medium",
+      "scores": { "H1": "0", "H2": "-", "H3": "0", "H4": "-", "H5": "+", "H6": "0" }
+    },
+    {
+      "evidence_id": "E-20",
+      "dimension": "Tailscale Let's Encrypt HTTPS for Self-Hosted Web/PWA",
+      "summary": "tailscale cert provisions publicly trusted Let's Encrypt TLS certificates for *.ts.net MagicDNS hosts, enabling Service Workers and Web Push on any self-hosted HTTP backend.",
+      "citations": ["CIT-25"],
+      "diagnosticity": "non_diagnostic",
+      "non_diagnostic_reason": "Equally available to every architecture that serves an HTTP Web/PWA frontend (H1, H2, H3, H4, H5); does not discriminate between competing UI toolkits."
+    },
+    {
+      "evidence_id": "E-21",
+      "dimension": "Skip Open-Source Apache-2.0 Licensing Pivot",
+      "summary": "Skip eliminated commercial license fees and now ships skipstone and core frameworks under Apache-2.0.",
+      "citations": ["CIT-09", "CIT-41"],
+      "diagnosticity": "non_diagnostic",
+      "non_diagnostic_reason": "Removes an obsolete licensing objection against H6, but does not affect the ranking because H6 remains independently excluded by missing Linux, macOS, Windows, and Web/PWA targets (E-17)."
+    },
+    {
+      "evidence_id": "E-22",
+      "dimension": "Permissive Licensing Among Surviving Candidates",
+      "summary": "Compose Multiplatform (Apache-2.0), Tauri v2 (Apache-2.0/MIT), Wails v3 (MIT), Electron (MIT), Avalonia core (MIT), Flutter (BSD-3), GTK4/Libadwaita (LGPL dynamic system libs), and UniFFI (MPL-2.0/Apache-2.0) all permit Apache-2.0 cockpit distribution.",
+      "citations": ["CIT-22", "CIT-27", "CIT-01", "CIT-10"],
+      "diagnosticity": "non_diagnostic",
+      "non_diagnostic_reason": "Satisfied equally by H1, H2, H3, and H5 (and Flutter/Avalonia in H4); only separates Qt 6 and Slint (covered in E-14), not the top competing hypotheses."
+    }
+  ],
+  "non_diagnostic_evidence_summary": [
+    {
+      "evidence_id": "E-20",
+      "reason": "Tailscale HTTPS via tailscale cert is infrastructure-level and works identically under H1, H2, H3, H4, and H5."
+    },
+    {
+      "evidence_id": "E-21",
+      "reason": "Skip's Apache-2.0 pivot corrects a factual misconception but cannot rescue H6 from its 4-platform coverage exclusion."
+    },
+    {
+      "evidence_id": "E-22",
+      "reason": "Permissive licensing is satisfied by all surviving hypotheses (H1, H2, H3, H5) and therefore cannot break ties among them."
+    }
+  ],
+  "linchpin_stress_tests": [
+    {
+      "id": "LA-1",
+      "assumption": "Linux Wayland + fractional scaling + tray + accessibility is a primary daily-driver requirement (terrapin workstation + NixOS bertha), not an afterthought.",
+      "sensitivity_rating": "critical",
+      "supporting_evidence": ["CIT-02", "CIT-03", "CIT-29", "CIT-31", "CIT-32", "CIT-37"],
+      "if_falsified_winner_shift": "If Linux desktop accessibility and Wayland/NVIDIA stability were deprioritized, H2 (KMP+CMP, using JBR WLToolkit) and H3 (Tauri v2 / Wails v3 wrapping Web/PWA) would close most of their gap against H5.",
+      "observable_tripwires": [
+        "JetBrains ships official AT-SPI2 support for Compose Multiplatform Desktop on Linux.",
+        "WebKitGTK 6.0 resolves NVIDIA/Wayland DMA-BUF blank-screen regressions without env-var workarounds."
+      ],
+      "mitigation_in_recommended_architecture": "Because H5 decouples the HTTP+SSE daemon from UI shells, a future GTK4/Libadwaita Linux shell can coexist with or be swapped for CMP/Tauri if upstream Linux support matures, with zero core rewrite."
+    },
+    {
+      "id": "LA-2",
+      "assumption": "Self-hosted Web/PWA over Tailscale HTTPS must feel like a fast, lightweight, accessible DOM web app (not a 10-19 MB Wasm/Canvas binary with broken Ctrl+F and text selection).",
+      "sensitivity_rating": "critical",
+      "supporting_evidence": ["CIT-07", "CIT-25", "CIT-26", "CIT-33", "CIT-34", "CIT-40"],
+      "if_falsified_winner_shift": "If heavy canvas-Wasm web apps were acceptable for standalone web-only mode, H2 (CMP) and Avalonia 12 (H4) would become far more competitive as unified stacks.",
+      "observable_tripwires": [
+        "CMP Web or Avalonia Wasm adds per-route code splitting, sub-2 MB cold loads, and native DOM text selection/find-in-page."
+      ],
+      "mitigation_in_recommended_architecture": "H5 builds a lean HTML/CSS/TS Web/PWA first, giving instant TTI, native Ctrl+F, WCAG screen-reader support, and iOS Home Screen Web Push from day one."
+    },
+    {
+      "id": "LA-3",
+      "assumption": "flapboard/android/ (:core Kotlin API/offline outbox + :app Compose screens) has meaningful salvage value worth preserving rather than rewriting from scratch.",
+      "sensitivity_rating": "high",
+      "supporting_evidence": ["CIT-28"],
+      "evidence_gap_note": "Direct repo inspection of github.com/mschulkind/flapboard was blocked (private repo); salvage value is inferred from BRIEF.md and docs/roadmap.md (GRADE: Low certainty on exact LOC/coupling).",
+      "if_falsified_winner_shift": "If flapboard/android/ turns out to be tiny or tightly coupled to Flapboard internals, H2 loses its primary advantage, while H5 remains the winner (since H5's daemon-first design still favors native Compose on Android regardless of salvage percentage).",
+      "observable_tripwires": [
+        "Direct audit of flapboard/android/ during Phase 2 shows >70% rewrite effort is needed to decouple from Flapboard-specific models."
+      ],
+      "mitigation_in_recommended_architecture": "H5's HTTP+SSE core contract lets Android either salvage flapboard/android/ directly or adapt :core cleanly without blocking Web/PWA or Linux desktop."
+    },
+    {
+      "id": "LA-4",
+      "assumption": "A solo maintainer / small OSS team can sustain at most 2-3 active UI codebases (or thin view-only shells driven by a rich shared core daemon), not 5 thick independent UI apps.",
+      "sensitivity_rating": "high",
+      "supporting_evidence": ["CIT-01", "CIT-04", "CIT-28"],
+      "if_falsified_winner_shift": "If AI-assisted shell generation + contract tests make 5 thick native shells cheap to maintain, H1 (full native shells on every OS immediately) becomes equally viable to H5. Conversely, if even 3 thin shells prove too costly, H3 (Web/PWA + Tauri/Wails desktop wrapper + Android Compose) becomes the pragmatic fallback.",
+      "observable_tripwires": [
+        "Schema/view-model drift causes >2x duplicated feature work across Web/PWA and Android Compose in Phase 2."
+      ],
+      "mitigation_in_recommended_architecture": "H5 restricts Tier 1 to 2 UI codebases (Web/PWA + Android Compose) backed by one authoritative core daemon, deferring native GTK4/SwiftUI/WinUI shells to Tier 2 once the daemon API stabilizes."
+    },
+    {
+      "id": "LA-5",
+      "assumption": "Apache-2.0 public OSS release requires dependencies that do not force GPLv3 copyleft contagion or paid commercial licenses for iOS/desktop distribution.",
+      "sensitivity_rating": "moderate",
+      "supporting_evidence": ["CIT-17", "CIT-21", "CIT-22", "CIT-27", "CIT-41"],
+      "if_falsified_winner_shift": "If the project switched from Apache-2.0 to GPLv3, Slint and Qt 6 (with GPLv3/LGPLv3 compliance) would re-enter eligibility, though both still fail LA-2 (canvas/Wasm Web) and LA-3 (Android Compose salvage).",
+      "observable_tripwires": [
+        "Project charter changes license from Apache-2.0 to GPLv3."
+      ],
+      "mitigation_in_recommended_architecture": "Every component in H5 (Go/Rust core, TypeScript Web/PWA, Jetpack Compose, GTK4 dynamic system libs, SwiftUI) is cleanly compatible with Apache-2.0."
+    }
+  ],
+  "framework_exclusion_adjudication": [
+    {
+      "candidate": "Shared Core Daemon (Go or Rust HTTP+SSE) + Thin Native Shells (H5)",
+      "family": "shared_core_native_shells",
+      "disposition": "recommended_primary",
+      "exclusion_rule_triggered": null,
+      "summary": "Recommended architecture: single authoritative Go/Rust daemon + Tier-1 HTML/TS Web/PWA & Android Jetpack Compose (salvaging flapboard/android/) + Tier-2 Linux GTK4/Libadwaita, macOS/iOS SwiftUI, Windows WinUI 3.",
+      "citations": ["CIT-01", "CIT-02", "CIT-03", "CIT-04", "CIT-25", "CIT-26", "CIT-28", "CIT-31", "CIT-32", "CIT-42"]
+    },
+    {
+      "candidate": "Rust + UniFFI (Embedded Shared Core)",
+      "family": "shared_core_native_shells",
+      "disposition": "optional_companion",
+      "exclusion_rule_triggered": null,
+      "summary": "Production-proven at Mozilla/Proton for offline mobile client logic if an embedded library is later needed alongside the HTTP+SSE daemon (requires 16KB ELF alignment on Android 15+).",
+      "citations": ["CIT-01", "CIT-42"]
+    },
+    {
+      "candidate": "Go + gomobile",
+      "family": "shared_core_native_shells",
+      "disposition": "rejected_dominated",
+      "exclusion_rule_triggered": null,
+      "summary": "Dominated by HTTP+SSE daemon (and UniFFI/KMP for mobile client logic) due to primitive-only FFI types, lack of native async/Coroutine mapping, and CGO cross-compile friction.",
+      "citations": ["CIT-01"]
+    },
+    {
+      "candidate": "Kotlin Multiplatform (KMP, logic-only)",
+      "family": "shared_core_native_shells",
+      "disposition": "optional_companion",
+      "exclusion_rule_triggered": null,
+      "summary": "Strong optional mobile client library if iOS SwiftUI later needs to share flapboard/android/:core offline-outbox code with Android Compose.",
+      "citations": ["CIT-05", "CIT-28"]
+    },
+    {
+      "candidate": "GTK4 / Libadwaita (Linux Desktop Shell)",
+      "family": "native_shell",
+      "disposition": "recommended_tier_2_linux",
+      "exclusion_rule_triggered": null,
+      "summary": "Best Linux Wayland, fractional scaling, AT-SPI2, XDG Portal, and NixOS wrapGAppsHook4 ergonomics; tray requires StatusNotifierItem (SNI) over D-Bus.",
+      "citations": ["CIT-02", "CIT-03", "CIT-31", "CIT-32"]
+    },
+    {
+      "candidate": "SwiftUI / AppKit / UIKit (macOS & iOS Shell)",
+      "family": "native_shell",
+      "disposition": "recommended_tier_2_apple",
+      "exclusion_rule_triggered": null,
+      "summary": "Gold-standard native macOS/iOS scrolling physics, VoiceOver, menu bar, and notifications; phased after Tier-1 Web/PWA.",
+      "citations": ["CIT-05", "CIT-36"]
+    },
+    {
+      "candidate": "WinUI 3 / WPF (Windows Desktop Shell)",
+      "family": "native_shell",
+      "disposition": "recommended_tier_2_windows",
+      "exclusion_rule_triggered": null,
+      "summary": "WinUI 3 provides modern Fluent/UIA ergonomics but requires Win32 P/Invoke or H.NotifyIcon.WinUI for system tray; deferred behind Tier-1 Web/PWA.",
+      "citations": ["CIT-04"]
+    },
+    {
+      "candidate": "Jetpack Compose / Material 3 (Android Shell)",
+      "family": "native_shell",
+      "disposition": "recommended_tier_1_android",
+      "exclusion_rule_triggered": null,
+      "summary": "Direct 100% salvage target for flapboard/android/ (:core + :app Compose screens) with native TalkBack and Material 3 ergonomics.",
+      "citations": ["CIT-28", "CIT-05"]
+    },
+    {
+      "candidate": "Self-Hosted HTML/CSS/TS Web/PWA (over Tailscale HTTPS)",
+      "family": "native_shell",
+      "disposition": "recommended_tier_1_web",
+      "exclusion_rule_triggered": null,
+      "summary": "Fast, DOM-accessible web client over tailscale cert HTTPS with iOS 16.4+ Home Screen Web Push and ITP exemption; covers bertha web-only and interim desktop/iOS.",
+      "citations": ["CIT-25", "CIT-26"]
+    },
+    {
+      "candidate": "Compose Multiplatform (CMP Unified)",
+      "family": "unified_cross_platform",
+      "disposition": "rejected_dominated",
+      "exclusion_rule_triggered": null,
+      "summary": "iOS Stable (1.8.0+) and Wayland WLToolkit are strong, but unsupported Linux Desktop accessibility (AT-SPI2) and 15-19 MB canvas-Wasm Web/PWA fail LA-1 and LA-2.",
+      "citations": ["CIT-05", "CIT-06", "CIT-29", "CIT-30", "CIT-31", "CIT-33", "CIT-34", "CIT-35", "CIT-36"]
+    },
+    {
+      "candidate": "Flutter 3.x",
+      "family": "unified_cross_platform",
+      "disposition": "rejected_dominated",
+      "exclusion_rule_triggered": null,
+      "summary": "Permissive BSD-3 and decent Linux Wayland, but canvas-based Wasm Web (Skwasm/CanvasKit) fails LA-2, NixOS packaging has FHS friction, and it discards 100% of flapboard/android/.",
+      "citations": ["CIT-07", "CIT-08", "CIT-28"]
+    },
+    {
+      "candidate": "Tauri v2",
+      "family": "webview_bridge",
+      "disposition": "optional_interim_desktop",
+      "exclusion_rule_triggered": null,
+      "summary": "Small footprint (30-80 MB RAM) and Apache-2.0/MIT, but Linux WebKitGTK NVIDIA/Wayland DMA-BUF crashes (#9304/#9394) fail LA-1 and WebView mobile discards flapboard/android/.",
+      "citations": ["CIT-10", "CIT-11", "CIT-12", "CIT-31", "CIT-37"]
+    },
+    {
+      "candidate": "Wails v3",
+      "family": "webview_bridge",
+      "disposition": "optional_interim_desktop",
+      "exclusion_rule_triggered": "missing_mobile_as_unified",
+      "summary": "Stable v3.0.0 (Oct 2026) with GTK4 + WebKitGTK 6.0 and automatic NVIDIA DMABUF detection, but strictly desktop-only (no Android/iOS) and still WebKitGTK-bound on Linux.",
+      "citations": ["CIT-13", "CIT-38"]
+    },
+    {
+      "candidate": "Electron",
+      "family": "webview_bridge",
+      "disposition": "rejected_dominated",
+      "exclusion_rule_triggered": "missing_mobile_as_unified",
+      "summary": "Battle-tested tray, AT-SPI2, and Wayland Ozone, but ~100-300 MB+ idle RAM, heavy bundles, web-wrapper ergonomics, and no mobile target.",
+      "citations": ["CIT-14", "CIT-15", "CIT-39"]
+    },
+    {
+      "candidate": "React Native + RNW + RNM + RN Web",
+      "family": "native_widget_bridge",
+      "disposition": "excluded_platform_gap",
+      "exclusion_rule_triggered": "no_credible_linux_desktop",
+      "summary": "Excluded: official out-of-tree desktop targets cover Windows and macOS only; no official Linux desktop target.",
+      "citations": ["CIT-16"]
+    },
+    {
+      "candidate": "Skip (skip.dev)",
+      "family": "native_widget_bridge",
+      "disposition": "excluded_platform_gap",
+      "exclusion_rule_triggered": "no_linux_desktop_or_web_pwa",
+      "summary": "Now Apache-2.0 open source, but excluded as a unified stack because it targets iOS and Android only (zero Linux, macOS, Windows, or Web/PWA).",
+      "citations": ["CIT-09", "CIT-41"]
+    },
+    {
+      "candidate": "Qt 6 / QML",
+      "family": "unified_cross_platform",
+      "disposition": "excluded_licensing",
+      "exclusion_rule_triggered": "commercial_or_copyleft_ios_static_linking",
+      "summary": "Excluded under LA-5: LGPLv3 static linking on iOS creates App Store relinking incompatibility requiring a paid Commercial license, plus commercial-only modules.",
+      "citations": ["CIT-21", "CIT-27"]
+    },
+    {
+      "candidate": "Slint",
+      "family": "rust_gui",
+      "disposition": "excluded_licensing",
+      "exclusion_rule_triggered": "gplv3_copyleft_vs_apache_2_0",
+      "summary": "Excluded under LA-5: OSS tier is GPLv3 (incompatible with Apache-2.0 binary distribution without relicensing to GPLv3); Royalty-Free tier is for proprietary apps with attribution.",
+      "citations": ["CIT-17", "CIT-20", "CIT-27"]
+    },
+    {
+      "candidate": "Avalonia UI (v11/v12)",
+      "family": "unified_cross_platform",
+      "disposition": "rejected_dominated",
+      "exclusion_rule_triggered": null,
+      "summary": "Strongest H4 contender (MIT core + native Linux AT-SPI2 in v12), but custom Skia widgets, ~10-15 MB Brotli Wasm Web payload (fails LA-2), and zero flapboard/android/ salvage (fails LA-3) leave it dominated by H5.",
+      "citations": ["CIT-22", "CIT-23", "CIT-40", "CIT-28"]
+    },
+    {
+      "candidate": ".NET MAUI",
+      "family": "unified_cross_platform",
+      "disposition": "excluded_platform_gap",
+      "exclusion_rule_triggered": "no_credible_linux_desktop_or_web_pwa",
+      "summary": "Excluded: officially supports Android, iOS, macOS (Mac Catalyst), and Windows only — no official Linux desktop or standalone Web/PWA.",
+      "citations": ["CIT-24"]
+    },
+    {
+      "candidate": "Iced (0.14.0)",
+      "family": "rust_gui",
+      "disposition": "excluded_platform_gap",
+      "exclusion_rule_triggered": "no_mobile_android_ios",
+      "summary": "Excluded as unified stack: strong Linux/Wayland (COSMIC), but explicitly omits Android and iOS and has ongoing accessibility gaps.",
+      "citations": ["CIT-18"]
+    },
+    {
+      "candidate": "GPUI (Zed)",
+      "family": "rust_gui",
+      "disposition": "excluded_platform_gap",
+      "exclusion_rule_triggered": "no_mature_mobile_or_accessibility",
+      "summary": "Excluded as unified stack: experimental iOS, no mature Android target, and no out-of-the-box screen-reader accessibility.",
+      "citations": ["CIT-19"]
+    },
+    {
+      "candidate": "egui",
+      "family": "rust_gui",
+      "disposition": "rejected_dominated",
+      "exclusion_rule_triggered": "non_native_mobile_and_canvas_web",
+      "summary": "Immediate-mode Rust GUI with AccessKit on desktop/iOS, but non-native mobile touch/scrolling physics and canvas-only Web rendering fail native feel and LA-2.",
+      "citations": ["CIT-20"]
+    }
+  ]
+}

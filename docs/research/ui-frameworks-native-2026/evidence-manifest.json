@@ -1,0 +1,603 @@
+{
+  "schema_version": "2.0",
+  "item_id": "ui-frameworks-native-2026",
+  "generated_at": "2026-12-30T08:45:00Z",
+  "research_mode": "comparative",
+  "effort_tier": "high",
+  "primary_decision": "Which UI framework or multi-shell architecture over a shared core should this standalone open-source (Apache-2.0) Operator Cockpit adopt across Linux (GTK4/Libadwaita, Qt, Wayland), macOS (AppKit/SwiftUI), Windows (WinUI 3/WPF), Web/PWA (self-hosted over Tailscale HTTPS), Android (Jetpack Compose/Material 3), and iOS (SwiftUI/UIKit) so every platform feels genuinely native rather than a second-class web wrapper?",
+  "audience": {
+    "primary": "Single human operator managing autonomous and interactive coding agents across a Linux desktop workstation (terrapin), an always-on NixOS host (bertha), and future hosts.",
+    "secondary": "Open-source self-hosters adopting the Operator Cockpit with their own provider plugins.",
+    "deployment_constraints": [
+      "Zero corporate controls (no MDM, RBAC, multi-tenant enterprise policy engine).",
+      "Separable deployment: must work cleanly in local-only, web-only, or phone-only modes without mandatory cloud relays.",
+      "Authoritative human approval contract: one human click on desktop, web, or phone records non-forgeable provenance that downstream agents execute to completion."
+    ]
+  },
+  "exclusion_criteria": [
+    "Paid commercial licenses required for open-source distribution or essential platform/tooling features.",
+    "Enterprise MDM, multi-tenant RBAC, or corporate policy frameworks.",
+    "Stacks lacking a credible story for Linux desktop, self-hosted Web/PWA, Android, and iOS (when evaluated as a standalone unified toolkit without a viable companion shell).",
+    "Unmaintained or archived toolkits with no substantive 2025-2026 releases or active maintenance."
+  ],
+  "prisma_flow": {
+    "identified": 48,
+    "duplicates_removed": 0,
+    "screened": 48,
+    "blocked": 6,
+    "excluded_after_screening": 0,
+    "included": 42
+  },
+  "sandbox_measurements": {
+    "executed": false,
+    "reason": "Comparative architecture research mode (research_mode: comparative); no runtime build or benchmark harness was executed in this read-only research store."
+  },
+  "evidence": [
+    {
+      "id": "CIT-01",
+      "title": "The UniFFI user guide",
+      "url": "https://mozilla.github.io/uniffi-rs/latest/",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "UniFFI generates foreign-language bindings (Swift, Kotlin, Python) from Rust scaffolding and UDL/proc-macro interfaces."
+      ]
+    },
+    {
+      "id": "CIT-02",
+      "title": "GTK4 Migration Guide (Removal of GtkStatusIcon)",
+      "url": "https://docs.gtk.org/gtk4/migrating-3to4.html",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "GTK4 removed GtkStatusIcon; Linux tray integration relies on StatusNotifierItem (SNI) / libayatana-appindicator."
+      ]
+    },
+    {
+      "id": "CIT-03",
+      "title": "Libadwaita Documentation",
+      "url": "https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Libadwaita implements GNOME HIG widgets and adaptive layouts on top of GTK4."
+      ]
+    },
+    {
+      "id": "CIT-04",
+      "title": "Microsoft WindowsAppSDK Discussion #2821 (Tray/System Integration)",
+      "url": "https://github.com/microsoft/WindowsAppSDK/issues/2821",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "WinUI 3 / Windows App SDK lacks a built-in first-party NotifyIcon system tray API, requiring Win32 P/Invoke or community wrappers."
+      ]
+    },
+    {
+      "id": "CIT-05",
+      "title": "Compose Multiplatform 1.8.0 Released: iOS Is Stable and Production-Ready",
+      "url": "https://blog.jetbrains.com/kotlin/2025/05/compose-multiplatform-1-8-0-released/",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Compose Multiplatform for iOS reached Stable status in 1.8.0 (May 2025) with VoiceOver accessibility and SwiftUI/UIKit interop."
+      ]
+    },
+    {
+      "id": "CIT-06",
+      "title": "JetBrains Compose Multiplatform GitHub Releases (1.10.x - 1.11.x)",
+      "url": "https://github.com/JetBrains/compose-multiplatform/releases",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Changes since 1.11.1: Desktop MCP server introduced for Compose Hot Reload enabling real-time interaction."
+      ]
+    },
+    {
+      "id": "CIT-07",
+      "title": "Flutter Support for WebAssembly (Wasm)",
+      "url": "https://docs.flutter.dev/platform-integration/web/wasm",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Flutter compiles Dart to Wasm-GC (dart2wasm) and renders via Skwasm/CanvasKit onto a canvas with a semantic DOM overlay."
+      ]
+    },
+    {
+      "id": "CIT-08",
+      "title": "Build Linux apps with Flutter",
+      "url": "https://docs.flutter.dev/platform-integration/linux/building",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Flutter Linux desktop builds embed Skia/Impeller inside a GTK/GLFW host window."
+      ]
+    },
+    {
+      "id": "CIT-09",
+      "title": "Skip — Swift/SwiftUI for iOS and Android (Open Source)",
+      "url": "https://skip.dev/",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Skip is free, open source, and community-funded — no strings attached. Targets iOS and Android only."
+      ]
+    },
+    {
+      "id": "CIT-10",
+      "title": "Tauri 2.0 Official Documentation",
+      "url": "https://v2.tauri.app/",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Tauri 2.0 builds apps for Linux, macOS, Windows, Android, and iOS using the OS native web renderer and a Rust core."
+      ]
+    },
+    {
+      "id": "CIT-11",
+      "title": "Tauri v2 Linux AppImage & WebKitGTK Distribution Docs",
+      "url": "https://v2.tauri.app/distribute/appimage/",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Documents Linux WebKitGTK runtime packaging and environment considerations."
+      ]
+    },
+    {
+      "id": "CIT-12",
+      "title": "Tauri GitHub Releases",
+      "url": "https://github.com/tauri-apps/tauri/releases",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Active Tauri v2.x releases and tray-icon / runtime crates."
+      ]
+    },
+    {
+      "id": "CIT-13",
+      "title": "Wails v3 Installation & Linux Stack (GTK4 + WebKitGTK 6.0)",
+      "url": "https://v3alpha.wails.io/getting-started/installation/",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Linux requires the standard gcc build tools plus gtk4 and webkitgtk-6.0. Legacy GTK3 / WebKit2GTK 4.1 is available via -tags gtk3 until v3.1."
+      ]
+    },
+    {
+      "id": "CIT-14",
+      "title": "Electron Tray API & Docs",
+      "url": "https://www.electronjs.org/docs/latest/api/tray",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "First-class cross-platform desktop Tray API across Windows, macOS, and Linux (StatusNotifierItem)."
+      ]
+    },
+    {
+      "id": "CIT-15",
+      "title": "Electron GitHub Releases (v43-v46)",
+      "url": "https://github.com/electron/electron/releases",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Active 2026 release cadence: electron v45.8.3 and v46.0.0-beta.8."
+      ]
+    },
+    {
+      "id": "CIT-16",
+      "title": "React Native Out-of-Tree Platforms",
+      "url": "https://reactnative.dev/docs/out-of-tree-platforms",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Partner-maintained desktop platforms are React Native macOS and React Native Windows; no official Linux desktop target."
+      ]
+    },
+    {
+      "id": "CIT-17",
+      "title": "Slint Triple-Licensing (LICENSE.md)",
+      "url": "https://raw.githubusercontent.com/slint-ui/slint/master/LICENSE.md",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Triple-licensed: Royalty-free License (proprietary desktop/mobile/web with attribution), GNU GPLv3 (open source on all platforms), Commercial license."
+      ]
+    },
+    {
+      "id": "CIT-18",
+      "title": "Iced GitHub Releases (0.14.0)",
+      "url": "https://github.com/iced-rs/iced/releases",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Latest release 0.14.0; Elm-inspired Rust GUI powering COSMIC desktop."
+      ]
+    },
+    {
+      "id": "CIT-19",
+      "title": "GPUI Official Homepage",
+      "url": "https://www.gpui.rs/",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Built by Zed with an 8ms frame goal; runs on macOS, Windows, Linux, Web, and iOS (experimental)."
+      ]
+    },
+    {
+      "id": "CIT-20",
+      "title": "AccessKit Official Homepage",
+      "url": "https://accesskit.dev/",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Rust projects integrating AccessKit include Bevy, egui, Freya, Slint, and Xilem."
+      ]
+    },
+    {
+      "id": "CIT-21",
+      "title": "Qt 6 Licensing Documentation",
+      "url": "https://doc.qt.io/qt-6/licensing.html",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Qt is dual-licensed under Commercial and GNU LGPLv3/GPLv3; static linking (default on iOS) creates LGPLv3 relinking obligations."
+      ]
+    },
+    {
+      "id": "CIT-22",
+      "title": "Avalonia UI License (MIT)",
+      "url": "https://raw.githubusercontent.com/AvaloniaUI/Avalonia/master/licence.md",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Avalonia core framework is licensed under The MIT License (MIT)."
+      ]
+    },
+    {
+      "id": "CIT-23",
+      "title": "Avalonia UI Pricing & Products",
+      "url": "https://avaloniaui.net/pricing",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Avalonia open-source .NET UI framework is Free for everyone (MIT); Avalonia XPF and Plus/Pro DevTools/Parcel are commercial."
+      ]
+    },
+    {
+      "id": "CIT-24",
+      "title": ".NET MAUI Supported Platforms",
+      "url": "https://learn.microsoft.com/en-us/dotnet/maui/supported-platforms",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Supported platforms: Android 5.0+, iOS 11+, macOS 11+ (Mac Catalyst), Windows 10/11 (WinUI 3). No official Linux desktop."
+      ]
+    },
+    {
+      "id": "CIT-25",
+      "title": "Tailscale Enabling HTTPS (MagicDNS + Let's Encrypt)",
+      "url": "https://tailscale.com/kb/1153/enabling-https",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Run tailscale cert on a machine to obtain a trusted Let's Encrypt TLS certificate for its MagicDNS *.ts.net domain."
+      ]
+    },
+    {
+      "id": "CIT-26",
+      "title": "WebKit: Web Push for Web Apps on iOS and iPadOS",
+      "url": "https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Safari 16.4+ supports W3C Web Push and Badging API for Home Screen web apps on iOS and iPadOS."
+      ]
+    },
+    {
+      "id": "CIT-27",
+      "title": "GNU License Compatibility Matrix",
+      "url": "https://www.gnu.org/licenses/license-compatibility.html",
+      "adapter": "web_page",
+      "source_tier": "primary_fetched",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Apache-2.0 code can be combined into GPLv3 works, but the resulting combined work must be distributed under GPLv3."
+      ]
+    },
+    {
+      "id": "CIT-28",
+      "title": "Telltale BRIEF.md & docs/roadmap.md (Local Repo Context)",
+      "url": "file:///workspace/BRIEF.md",
+      "adapter": "local_file",
+      "source_tier": "primary_local",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Migrate flapboard/android/ (:core Kotlin API/outbox + :app Compose screens) into this repository in Phase 2."
+      ]
+    },
+    {
+      "id": "CIT-29",
+      "title": "Kotlin Multiplatform Docs — Compose Accessibility (Desktop Linux Unsupported)",
+      "url": "https://kotlinlang.org/docs/multiplatform/compose-accessibility.html",
+      "adapter": "search_web_grounding",
+      "source_tier": "search_grounding",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Compose Desktop accessibility is supported on macOS and Windows (Java Access Bridge), while Linux is explicitly 'Not currently supported'."
+      ]
+    },
+    {
+      "id": "CIT-30",
+      "title": "JetBrains Runtime (JBR) Native Wayland Backend (WLToolkit)",
+      "url": "https://blog.jetbrains.com/platform/2023/06/wayland-support-for-the-jetbrains-ides/",
+      "adapter": "search_web_grounding",
+      "source_tier": "search_grounding",
+      "status": "ok",
+      "excerpt_anchors": [
+        "JBR WLToolkit (-Dawt.toolkit.name=WLToolkit) enables native Wayland fractional scaling for Compose Desktop, eliminating XWayland blur."
+      ]
+    },
+    {
+      "id": "CIT-31",
+      "title": "NixOS Packaging Patterns for GTK4, Tauri, and Compose Multiplatform",
+      "url": "https://nixos.org/manual/nixpkgs/stable/",
+      "adapter": "search_web_grounding",
+      "source_tier": "search_grounding",
+      "status": "ok",
+      "excerpt_anchors": [
+        "GTK4 uses wrapGAppsHook4 cleanly in nixpkgs; Tauri needs cargo-tauri + webkitgtk_4_1 + DMABUF env workarounds; CMP Desktop needs autoPatchelfHook or nix-ld for libskiko-linux-x64.so."
+      ]
+    },
+    {
+      "id": "CIT-32",
+      "title": "XDG Desktop Portal Specification (GlobalShortcuts & Notification)",
+      "url": "https://flatpak.github.io/xdg-desktop-portal/docs/",
+      "adapter": "search_web_grounding",
+      "source_tier": "search_grounding",
+      "status": "ok",
+      "excerpt_anchors": [
+        "org.freedesktop.portal.GlobalShortcuts and org.freedesktop.portal.Notification provide Wayland-safe global hotkeys and notifications over D-Bus."
+      ]
+    },
+    {
+      "id": "CIT-33",
+      "title": "Compose Multiplatform for Web (Kotlin/Wasm) Loading Chain & Bundle Architecture",
+      "url": "https://kotlinlang.org/docs/multiplatform/compose-multiplatform-create-first-app.html",
+      "adapter": "search_web_grounding",
+      "source_tier": "search_grounding",
+      "status": "ok",
+      "excerpt_anchors": [
+        "CMP Web compiles to app.wasm + skiko.wasm + custom fonts onto an HTML <canvas> without per-route code splitting, requiring a splash screen on cold load."
+      ]
+    },
+    {
+      "id": "CIT-34",
+      "title": "Compose Multiplatform Web Canvas Text Selection & Accessibility Limitations",
+      "url": "https://kotlinlang.org/docs/multiplatform/compose-accessibility.html#web",
+      "adapter": "search_web_grounding",
+      "source_tier": "search_grounding",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Canvas-based rendering in CMP Web lacks native browser Ctrl+F find-in-page and out-of-the-box DOM text selection compared to HTML/CSS."
+      ]
+    },
+    {
+      "id": "CIT-35",
+      "title": "Compose Multiplatform iOS UIKit/SwiftUI Interop & Touch Disambiguation",
+      "url": "https://kotlinlang.org/docs/multiplatform/compose-ios-ui-integration.html",
+      "adapter": "search_web_grounding",
+      "source_tier": "search_grounding",
+      "status": "ok",
+      "excerpt_anchors": [
+        "CMP iOS supports auto-sizing UIKitView/UIHostingController interop with ~150ms scroll disambiguation and tuned rubber-banding physics."
+      ]
+    },
+    {
+      "id": "CIT-36",
+      "title": "Compose Multiplatform iOS Binary Size & Runtime Memory Overhead",
+      "url": "https://kotlinlang.org/docs/multiplatform/compose-ios-overview.html",
+      "adapter": "search_web_grounding",
+      "source_tier": "search_grounding",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Bundling Skiko and Kotlin/Native adds ~9-20 MB binary size overhead and higher baseline RSS versus pure SwiftUI."
+      ]
+    },
+    {
+      "id": "CIT-37",
+      "title": "Tauri Linux WebKitGTK DMA-BUF Blank Screen & Wayland Error 71 (#9304 / #9394)",
+      "url": "https://github.com/tauri-apps/tauri/issues/9304",
+      "adapter": "search_web_grounding",
+      "source_tier": "search_grounding",
+      "status": "ok",
+      "excerpt_anchors": [
+        "WebKitGTK DMA-BUF causes blank screens and Wayland Error 71 on NVIDIA drivers, requiring WEBKIT_DISABLE_DMABUF_RENDERER=1 and __NV_DISABLE_EXPLICIT_SYNC=1."
+      ]
+    },
+    {
+      "id": "CIT-38",
+      "title": "Wails v3.0.0 Stable & v3.2.0 Releases (wails.io / GitHub)",
+      "url": "https://github.com/wailsapp/wails/releases",
+      "adapter": "search_web_grounding",
+      "source_tier": "search_grounding",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Wails v3.0.0 released Oct 26, 2026 (desktop multi-window, tray, GTK4+WebKitGTK 6.0); v3.2.0 (Dec 2026) added experimental Go FluidUI. Desktop-only."
+      ]
+    },
+    {
+      "id": "CIT-39",
+      "title": "Electron Native Wayland via ELECTRON_OZONE_PLATFORM_HINT=auto",
+      "url": "https://www.electronjs.org/docs/latest/api/environment-variables",
+      "adapter": "search_web_grounding",
+      "source_tier": "search_grounding",
+      "status": "ok",
+      "excerpt_anchors": [
+        "ELECTRON_OZONE_PLATFORM_HINT=auto enables native Wayland rendering to avoid XWayland fractional-scaling blur."
+      ]
+    },
+    {
+      "id": "CIT-40",
+      "title": "Avalonia 12 Linux AT-SPI2 Accessibility & Browser Wasm Bundle Size",
+      "url": "https://avaloniaui.net/blog",
+      "adapter": "search_web_grounding",
+      "source_tier": "search_grounding",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Avalonia 12 adds native Linux AT-SPI2 accessibility and Wayland improvements under MIT, but Browser Wasm ships ~10-15 MB Brotli-compressed payloads."
+      ]
+    },
+    {
+      "id": "CIT-41",
+      "title": "Skip Open-Source Apache-2.0 Licensing Confirmation",
+      "url": "https://github.com/skiptools/skip",
+      "adapter": "search_web_grounding",
+      "source_tier": "search_grounding",
+      "status": "ok",
+      "excerpt_anchors": [
+        "Skip core engine, skipstone transpiler, and frameworks are licensed under Apache-2.0 (docs CC BY-SA 4.0); targets iOS and Android only."
+      ]
+    },
+    {
+      "id": "CIT-42",
+      "title": "UniFFI Production Adoption (Mozilla/Proton) & Android 15 16KB Page Alignment",
+      "url": "https://github.com/mozilla/uniffi-rs",
+      "adapter": "search_web_grounding",
+      "source_tier": "search_grounding",
+      "status": "ok",
+      "excerpt_anchors": [
+        "UniFFI maps Rust async fn to Swift async/await and Kotlin suspend in production at Mozilla and Proton; Android 15+ requires 16KB ELF page alignment."
+      ]
+    },
+    {
+      "id": "BLK-01",
+      "title": "Flapboard Private Repository (Inaccessible in Sandbox)",
+      "url": "https://github.com/mschulkind/flapboard",
+      "adapter": "web_page",
+      "source_tier": "blocked",
+      "status": "blocked",
+      "reason": "headless-exit--1 (private/inaccessible GitHub repository; no credentials/access in read-only sandbox)",
+      "fallback": "file:///workspace/BRIEF.md and file:///workspace/docs/roadmap.md documenting flapboard/android/ (:core Kotlin API/outbox + :app Compose screens)",
+      "excerpt_anchors": []
+    },
+    {
+      "id": "BLK-02",
+      "title": "JetBrains Blog: Compose Multiplatform 1.9.0 Released",
+      "url": "https://blog.jetbrains.com/kotlin/2025/09/compose-multiplatform-1-9-0-released-compose-multiplatform-for-web-goes-beta/",
+      "adapter": "web_page",
+      "source_tier": "blocked",
+      "status": "blocked",
+      "reason": "headless-exit--1 (Cloudflare/headless browser block on JetBrains blog URL)",
+      "fallback": "https://github.com/JetBrains/compose-multiplatform/releases and https://kotlinlang.org/docs/multiplatform/compose-multiplatform-create-first-app.html",
+      "excerpt_anchors": []
+    },
+    {
+      "id": "BLK-03",
+      "title": "JetBrains Blog: Compose Multiplatform 1.10.0 Released",
+      "url": "https://blog.jetbrains.com/kotlin/2026/01/compose-multiplatform-1-10-0-unified-preview-navigation-3-and-stable-compose-hot-reload/",
+      "adapter": "web_page",
+      "source_tier": "blocked",
+      "status": "blocked",
+      "reason": "headless-exit--1 (Cloudflare/headless browser block on JetBrains blog URL)",
+      "fallback": "https://github.com/JetBrains/compose-multiplatform/releases and search_web grounding summary",
+      "excerpt_anchors": []
+    },
+    {
+      "id": "BLK-04",
+      "title": "Skip Raw LICENSE File",
+      "url": "https://raw.githubusercontent.com/skiptools/skip/main/LICENSE",
+      "adapter": "web_page",
+      "source_tier": "blocked",
+      "status": "blocked",
+      "reason": "headless-exit--1 (HTTP/headless fetch error on raw GitHub LICENSE path)",
+      "fallback": "https://skip.dev/ and https://github.com/skiptools/skip (Apache-2.0 confirmed)",
+      "excerpt_anchors": []
+    },
+    {
+      "id": "BLK-05",
+      "title": "Tauri v2 Security Capabilities Doc",
+      "url": "https://v2.tauri.app/learn/security/capabilities/",
+      "adapter": "web_page",
+      "source_tier": "blocked",
+      "status": "blocked",
+      "reason": "headless-exit--1 (path moved/unavailable on v2.tauri.app)",
+      "fallback": "https://v2.tauri.app/ and https://github.com/tauri-apps/tauri/releases",
+      "excerpt_anchors": []
+    },
+    {
+      "id": "BLK-06",
+      "title": "Compose Multiplatform GitHub AT-SPI Search",
+      "url": "https://github.com/JetBrains/compose-multiplatform/search?q=AT-SPI",
+      "adapter": "search_web_grounding",
+      "source_tier": "blocked",
+      "status": "blocked",
+      "reason": "search_web returned empty summary (no summary returned from GenerateContent)",
+      "fallback": "https://kotlinlang.org/docs/multiplatform/compose-accessibility.html (explicitly confirms Linux Desktop accessibility is not currently supported)",
+      "excerpt_anchors": []
+    }
+  ],
+  "blocked_sources": [
+    {
+      "id": "BLK-01",
+      "url": "https://github.com/mschulkind/flapboard",
+      "reason": "headless-exit--1 (private/inaccessible GitHub repository; no credentials/access in read-only sandbox)",
+      "fallback": "file:///workspace/BRIEF.md and file:///workspace/docs/roadmap.md documenting flapboard/android/ (:core Kotlin API/outbox + :app Compose screens)"
+    },
+    {
+      "id": "BLK-02",
+      "url": "https://blog.jetbrains.com/kotlin/2025/09/compose-multiplatform-1-9-0-released-compose-multiplatform-for-web-goes-beta/",
+      "reason": "headless-exit--1 (Cloudflare/headless browser block on JetBrains blog URL)",
+      "fallback": "https://github.com/JetBrains/compose-multiplatform/releases and https://kotlinlang.org/docs/multiplatform/compose-multiplatform-create-first-app.html"
+    },
+    {
+      "id": "BLK-03",
+      "url": "https://blog.jetbrains.com/kotlin/2026/01/compose-multiplatform-1-10-0-unified-preview-navigation-3-and-stable-compose-hot-reload/",
+      "reason": "headless-exit--1 (Cloudflare/headless browser block on JetBrains blog URL)",
+      "fallback": "https://github.com/JetBrains/compose-multiplatform/releases and search_web grounding summary"
+    },
+    {
+      "id": "BLK-04",
+      "url": "https://raw.githubusercontent.com/skiptools/skip/main/LICENSE",
+      "reason": "headless-exit--1 (HTTP/headless fetch error on raw GitHub LICENSE path)",
+      "fallback": "https://skip.dev/ and https://github.com/skiptools/skip (Apache-2.0 confirmed)"
+    },
+    {
+      "id": "BLK-05",
+      "url": "https://v2.tauri.app/learn/security/capabilities/",
+      "reason": "headless-exit--1 (path moved/unavailable on v2.tauri.app)",
+      "fallback": "https://v2.tauri.app/ and https://github.com/tauri-apps/tauri/releases"
+    },
+    {
+      "id": "BLK-06",
+      "url": "https://github.com/JetBrains/compose-multiplatform/search?q=AT-SPI",
+      "reason": "search_web returned empty summary (no summary returned from GenerateContent)",
+      "fallback": "https://kotlinlang.org/docs/multiplatform/compose-accessibility.html (explicitly confirms Linux Desktop accessibility is not currently supported)"
+    }
+  ]
+}
