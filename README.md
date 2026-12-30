@@ -19,8 +19,8 @@ A standalone, cross-platform [Operator Cockpit](docs/glossary.md#operator-cockpi
 
 ## Status
 
-Early bootstrap. Comparative research on cross-platform native-feeling UI frameworks is in progress before locking in the application and client toolchains.
+Phase 0 comparative research on cross-platform native-feeling UI frameworks is complete (see [docs/research/ui-frameworks-native-2026/summary.md](docs/research/ui-frameworks-native-2026/summary.md)): Telltale adopts a **Shared-Core Daemon + Phased Native Shells** architecture. Phase 1 core architecture design is underway.
 
 ## License
 
-Planned license: Apache License 2.0 (canonical `LICENSE` file will be synced before first public release).
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
