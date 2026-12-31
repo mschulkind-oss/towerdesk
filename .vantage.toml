@@ -1,0 +1,7 @@
+[planning.stages]
+DESIGN = "open"
+DECIDED = "ready"
+BUILT = "built"
+GRADUATED = "done"
+SUPERSEDED = "done"
+CURRENT = "done"

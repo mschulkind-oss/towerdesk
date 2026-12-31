@@ -1,0 +1,5 @@
+[sync]
+roadmaps = ["docs/roadmap.md"]
+
+[gate]
+checks_dir = "tools/gate/checks"

@@ -1,0 +1,333 @@
+{
+  "schema_version": "2.0",
+  "item_id": "ui-frameworks-native-2026",
+  "node": "4_ach_and_grade_adjudication",
+  "generated_at": "2026-12-30T08:15:00Z",
+  "grade_rubric": {
+    "levels": {
+      "high": "Corroborated by >=2 independent directly fetched primary sources (official docs, release notes, license texts) with no unresolved contradiction.",
+      "moderate": "Supported by a single directly fetched primary source, OR supported by official documentation retrieved via secondary search_web_grounding without direct raw page fetch.",
+      "low": "Relies on indirect/fallback evidence due to a blocked primary source, or extrapolates operational/maintenance cost without empirical repo benchmarks.",
+      "very_low": "Unverified assertion or severe unresolved contradiction."
+    },
+    "downgrade_rules": [
+      "Downgrade -1 level when a claim rests on a single primary source.",
+      "Downgrade -1 level when supporting evidence was collected solely via search_web_grounding rather than direct web_page/local_file fetch.",
+      "Downgrade -1 to -2 levels for indirectness when the primary target (e.g., private flapboard repo) was blocked and inferred from fallback documents."
+    ]
+  },
+  "adjudicated_claims": [
+    {
+      "claim_id": "CLM-01",
+      "dimension": "Shared-core architecture",
+      "claim": "A standalone Go or Rust HTTP+SSE core daemon satisfies Separable Deployment (local-only, web-only, phone-only) while Rust + UniFFI provides production-proven Swift/Kotlin async FFI if embedded mobile logic is later required (with 16KB ELF alignment on Android 15+).",
+      "supporting_citations": ["CIT-01", "CIT-28", "CIT-42"],
+      "source_types": ["web_page", "local_file", "search_web_grounding"],
+      "grade_certainty": "high",
+      "downgrade_reasons": [],
+      "adjudication_notes": "Directly corroborated by UniFFI official user guide (web_page), Mozilla/Proton production grounding (CIT-42), and Towerdesk local charter/roadmap context (CIT-28)."
+    },
+    {
+      "claim_id": "CLM-02",
+      "dimension": "Linux Desktop GTK4 & Portals",
+      "claim": "GTK4/Libadwaita delivers native Wayland, AT-SPI2, and clean NixOS wrapGAppsHook4 packaging, but requires StatusNotifierItem (SNI) / libayatana-appindicator for system tray (GtkStatusIcon was removed) and XDG Desktop Portals for Wayland-safe global shortcuts and notifications.",
+      "supporting_citations": ["CIT-02", "CIT-03", "CIT-31", "CIT-32"],
+      "source_types": ["web_page", "search_web_grounding"],
+      "grade_certainty": "high",
+      "downgrade_reasons": [],
+      "adjudication_notes": "GTK4 migration guide and Libadwaita docs directly fetched; NixOS wrapGAppsHook4 and XDG Desktop Portal specs corroborate cleanly."
+    },
+    {
+      "claim_id": "CLM-03",
+      "dimension": "Windows WinUI 3 Tray",
+      "claim": "WinUI 3 (Windows App SDK) still lacks a built-in first-party NotifyIcon system tray API, requiring Win32 P/Invoke or community wrappers like H.NotifyIcon.WinUI.",
+      "supporting_citations": ["CIT-04"],
+      "source_types": ["web_page"],
+      "grade_certainty": "moderate",
+      "downgrade_reasons": ["single_primary_source"],
+      "adjudication_notes": "Directly verified via Microsoft WindowsAppSDK issue #2821; downgraded 1 level for single-source evidence."
+    },
+    {
+      "claim_id": "CLM-04",
+      "dimension": "Compose Multiplatform iOS & Desktop Maturity",
+      "claim": "Compose Multiplatform iOS reached Stable in 1.8.0 (May 2025) with VoiceOver and SwiftUI/UIKit interop, and 1.10-1.11 (2026) matured Compose Hot Reload and Desktop tooling, while adding ~9-20 MB Skiko/Kotlin-Native binary overhead on iOS.",
+      "supporting_citations": ["CIT-05", "CIT-06", "CIT-35", "CIT-36"],
+      "source_types": ["web_page", "search_web_grounding"],
+      "grade_certainty": "high",
+      "downgrade_reasons": [],
+      "adjudication_notes": "iOS Stable status and 1.11.x releases verified via directly fetched JetBrains blog and GitHub releases; interop/size specifics grounded via official kotlinlang.org docs."
+    },
+    {
+      "claim_id": "CLM-05",
+      "dimension": "Compose Multiplatform Linux Desktop Accessibility",
+      "claim": "Compose Multiplatform Desktop Linux accessibility is officially 'Not currently supported', even though JBR WLToolkit (-Dawt.toolkit.name=WLToolkit) resolves Wayland fractional-scaling blur.",
+      "supporting_citations": ["CIT-29", "CIT-30", "CIT-31"],
+      "source_types": ["search_web_grounding"],
+      "grade_certainty": "moderate",
+      "downgrade_reasons": ["secondary_search_grounding_only"],
+      "adjudication_notes": "Cited from official kotlinlang.org accessibility docs and JetBrains WLToolkit docs via search_web_grounding (GitHub AT-SPI search was blocked); downgraded 1 level pending direct raw page verification."
+    },
+    {
+      "claim_id": "CLM-06",
+      "dimension": "Canvas/Wasm Web/PWA Limitations",
+      "claim": "Compose Multiplatform Web (~15-19 MB Wasm), Avalonia Browser Wasm (~10-15 MB Brotli), and Flutter Wasm (Skwasm/CanvasKit) render onto HTML <canvas>, degrading native browser Ctrl+F, text selection, cold start, and out-of-the-box DOM accessibility.",
+      "supporting_citations": ["CIT-07", "CIT-33", "CIT-34", "CIT-40"],
+      "source_types": ["web_page", "search_web_grounding"],
+      "grade_certainty": "high",
+      "downgrade_reasons": [],
+      "adjudication_notes": "Directly fetched Flutter Wasm docs corroborate canvas+semantic DOM architecture; CMP Web and Avalonia 12 official docs confirm identical canvas-Wasm trade-offs and bundle sizes."
+    },
+    {
+      "claim_id": "CLM-07",
+      "dimension": "Tauri v2 Linux WebKitGTK Wayland/NVIDIA Fragility",
+      "claim": "Tauri v2 offers low idle RAM (~30-80 MB) and small binaries, but Linux WebKitGTK DMA-BUF causes blank screens and Wayland Error 71 crashes on NVIDIA drivers requiring WEBKIT_DISABLE_DMABUF_RENDERER=1 and __NV_DISABLE_EXPLICIT_SYNC=1, and its mobile target uses WebViews rather than native Compose/SwiftUI.",
+      "supporting_citations": ["CIT-10", "CIT-11", "CIT-12", "CIT-31", "CIT-37"],
+      "source_types": ["web_page", "search_web_grounding"],
+      "grade_certainty": "high",
+      "downgrade_reasons": [],
+      "adjudication_notes": "Tauri v2 architecture and AppImage/WebKitGTK packaging directly fetched; NVIDIA/Wayland #9304/#9394 regressions corroborated by Wails v3's explicit NVIDIA DMABUF auto-disable (CIT-38)."
+    },
+    {
+      "claim_id": "CLM-08",
+      "dimension": "Wails v3 & Electron Desktop-Only Scope",
+      "claim": "Wails v3.0.0 (Oct 2026) and v3.2.0 (Dec 2026) ship GTK4 + WebKitGTK 6.0 with NVIDIA DMABUF auto-detection but are strictly desktop-only; Electron (v45-v46 in 2026) provides mature tray/Ozone Wayland/AT-SPI2 at ~100-300 MB+ RAM and is also desktop-only.",
+      "supporting_citations": ["CIT-13", "CIT-14", "CIT-15", "CIT-38", "CIT-39"],
+      "source_types": ["web_page", "search_web_grounding"],
+      "grade_certainty": "high",
+      "downgrade_reasons": [],
+      "adjudication_notes": "Corroborated across directly fetched Wails v3 docs, Electron Tray/Releases, and GitHub release notes."
+    },
+    {
+      "claim_id": "CLM-09",
+      "dimension": "Platform-Coverage Exclusions (RN, MAUI, Skip, Iced, GPUI)",
+      "claim": "React Native (RNW/RNM) and .NET MAUI lack official Linux desktop targets; Skip targets iOS/Android only (despite Apache-2.0 licensing); Iced omits mobile; GPUI lacks mature Android and screen-reader accessibility.",
+      "supporting_citations": ["CIT-09", "CIT-16", "CIT-18", "CIT-19", "CIT-24", "CIT-41"],
+      "source_types": ["web_page", "search_web_grounding"],
+      "grade_certainty": "high",
+      "downgrade_reasons": [],
+      "adjudication_notes": "Every platform exclusion is directly verified from each project's official documentation or homepage."
+    },
+    {
+      "claim_id": "CLM-10",
+      "dimension": "Apache-2.0 Licensing Exclusions (Qt 6 & Slint)",
+      "claim": "Qt 6's default iOS static linking creates LGPLv3 relinking obligations incompatible with App Store distribution without a paid commercial license; Slint's OSS tier is GPLv3 (incompatible with Apache-2.0 binary distribution), while its Royalty-Free tier is proprietary-only.",
+      "supporting_citations": ["CIT-17", "CIT-21", "CIT-27"],
+      "source_types": ["web_page"],
+      "grade_certainty": "high",
+      "downgrade_reasons": [],
+      "adjudication_notes": "Directly verified from Slint LICENSE.md, Qt 6 official licensing docs, and the GNU License Compatibility Matrix."
+    },
+    {
+      "claim_id": "CLM-11",
+      "dimension": "Avalonia 12 Licensing & Linux Accessibility",
+      "claim": "Avalonia UI core is MIT-licensed (commercial Accelerate/XPF optional) and Avalonia 12 adds native Linux AT-SPI2 accessibility, making it the strongest custom-rendered H4 toolkit on desktop.",
+      "supporting_citations": ["CIT-22", "CIT-23", "CIT-40"],
+      "source_types": ["web_page", "search_web_grounding"],
+      "grade_certainty": "moderate",
+      "downgrade_reasons": ["secondary_search_grounding_for_v12_atspi2"],
+      "adjudication_notes": "MIT license and pricing directly fetched; Avalonia 12 AT-SPI2 and 10-15 MB Wasm payload retrieved via search_web_grounding."
+    },
+    {
+      "claim_id": "CLM-12",
+      "dimension": "Self-Hosted Web/PWA over Tailscale HTTPS & iOS Web Push",
+      "claim": "tailscale cert provisions trusted Let's Encrypt TLS certs for *.ts.net MagicDNS hosts, enabling Safari 16.4+ iOS Home Screen PWAs to run W3C Web Push (via APNs) and Service Workers in an isolated container exempt from 7-day ITP eviction.",
+      "supporting_citations": ["CIT-25", "CIT-26"],
+      "source_types": ["web_page"],
+      "grade_certainty": "high",
+      "downgrade_reasons": [],
+      "adjudication_notes": "Directly verified from Tailscale HTTPS KB and official WebKit Web Push engineering blog."
+    },
+    {
+      "claim_id": "CLM-13",
+      "dimension": "flapboard/android/ Salvage Value",
+      "claim": "flapboard/android/ contains a reusable :core Kotlin API/offline outbox module and :app Jetpack Compose screens slated for Phase 2 migration, giving Kotlin/Compose Android architectures a substantial salvage advantage over non-Kotlin rewrites.",
+      "supporting_citations": ["CIT-28"],
+      "source_types": ["local_file"],
+      "grade_certainty": "low",
+      "downgrade_reasons": ["blocked_primary_repository", "indirect_fallback_evidence", "single_source"],
+      "adjudication_notes": "github.com/mschulkind/flapboard is private/inaccessible in this sandbox; existence and module split (:core + :app) are confirmed by BRIEF.md and docs/roadmap.md, but exact LOC, test coverage, and coupling cannot be measured directly."
+    },
+    {
+      "claim_id": "CLM-14",
+      "dimension": "Solo-Maintainer Multi-Shell Maintenance Cost (LA-4)",
+      "claim": "Maintaining 4-5 simultaneous thick native UI apps exceeds solo-maintainer capacity, whereas a single shared-core HTTP+SSE daemon paired with phased thin shells (2 UIs in Tier 1, adding native desktop/iOS in Tier 2) keeps maintenance sustainable.",
+      "supporting_citations": ["CIT-01", "CIT-02", "CIT-04", "CIT-28"],
+      "source_types": ["web_page", "local_file"],
+      "grade_certainty": "low",
+      "downgrade_reasons": ["engineering_extrapolation_without_empirical_benchmark"],
+      "adjudication_notes": "Well-established architectural judgment grounded in platform-specific API gaps (SNI tray, WinUI NotifyIcon, 4 build toolchains), but lacks empirical team-velocity measurement for this codebase."
+    }
+  ],
+  "contradictions": [
+    {
+      "id": "CONTRA-01",
+      "topic": "Compose Multiplatform 'Production-Ready Cross-Platform' vs. Linux Desktop Accessibility",
+      "side_a": {
+        "position": "CMP 1.8.0+ iOS is Stable, 1.10-1.11 adds Hot Reload/MCP, and JBR WLToolkit fixes Wayland fractional scaling.",
+        "citations": ["CIT-05", "CIT-06", "CIT-30"]
+      },
+      "side_b": {
+        "position": "Official Kotlin Multiplatform docs explicitly mark Linux Desktop accessibility as 'Not currently supported', and NixOS requires autoPatchelfHook/nix-ld for libskiko-linux-x64.so.",
+        "citations": ["CIT-29", "CIT-31"]
+      },
+      "resolution": "Both are true: CMP is genuinely mature on Android/iOS/macOS/Windows, but fails the Linux-first native ergonomics bar (LA-1) until AT-SPI2 lands.",
+      "impact_on_decision": "Disqualifies H2 as the unified 6-platform UI; preserves KMP (logic-only) as an optional mobile sharing layer.",
+      "grade_certainty": "moderate"
+    },
+    {
+      "id": "CONTRA-02",
+      "topic": "WebView Desktop Shells ('Lightweight Native') vs. Linux NVIDIA/Wayland DMA-BUF Crashes",
+      "side_a": {
+        "position": "Tauri v2 (~30-80 MB RAM) and Wails v3 (GTK4 + WebKitGTK 6.0) advertise lightweight native OS WebViews with tray and global shortcuts.",
+        "citations": ["CIT-10", "CIT-13", "CIT-38"]
+      },
+      "side_b": {
+        "position": "WebKitGTK DMA-BUF causes blank/white screens and Wayland Error 71 crashes on NVIDIA drivers (#9304/#9394), forcing WEBKIT_DISABLE_DMABUF_RENDERER=1 software fallbacks.",
+        "citations": ["CIT-37", "CIT-31"]
+      },
+      "resolution": "Wails v3's own automatic /sys/module/nvidia detection confirms the defect is systemic in WebKitGTK rather than a Tauri-only bug. WebView shells remain fragile on Linux Wayland/NVIDIA workstations.",
+      "impact_on_decision": "Demotes H3 from primary architecture to an optional interim desktop wrapper if native shells are delayed.",
+      "grade_certainty": "high"
+    },
+    {
+      "id": "CONTRA-03",
+      "topic": "Maximum Native Fidelity (H1) vs. Solo-Maintainer Velocity (LA-4)",
+      "side_a": {
+        "position": "Native OS toolkits (GTK4, SwiftUI, WinUI 3, Jetpack Compose, HTML/TS) are the only way to achieve 100% native scrolling, accessibility, and OS integration on every platform.",
+        "citations": ["CIT-02", "CIT-03", "CIT-04", "CIT-28"]
+      },
+      "side_b": {
+        "position": "Building 5 distinct UI codebases simultaneously creates unsustainable CI, feature-drift, and maintenance overhead for a solo operator / small OSS team.",
+        "citations": ["CIT-28"]
+      },
+      "resolution": "Resolved by H5's architectural decoupling + phasing: put all business logic, provider plugins, SSE streams, and approval provenance in one core daemon, ship Tier 1 (Web/PWA + Android Compose) first to cover all 6 platforms with 2 UIs, then add thin native desktop/iOS shells in Tier 2.",
+      "impact_on_decision": "Selects H5 over unphased H1 while keeping H1 as the phased end-state.",
+      "grade_certainty": "moderate"
+    },
+    {
+      "id": "CONTRA-04",
+      "topic": "Skip Commercial-Licensing Reputation vs. 2025-2026 Apache-2.0 Pivot",
+      "side_a": {
+        "position": "Initial hypothesis prior (H6) assumed Skip required paid commercial licenses/subscriptions.",
+        "citations": []
+      },
+      "side_b": {
+        "position": "skip.dev and github.com/skiptools/skip confirm Skip eliminated paid subscriptions and now ships skipstone and core frameworks under Apache-2.0.",
+        "citations": ["CIT-09", "CIT-41"]
+      },
+      "resolution": "Licensing objection is retired; Skip is excluded solely on platform coverage (iOS and Android only, zero desktop or Web/PWA).",
+      "impact_on_decision": "No change to H6 exclusion, but ensures factual accuracy in the licensing matrix.",
+      "grade_certainty": "high"
+    },
+    {
+      "id": "CONTRA-05",
+      "topic": "iOS PWA 'Second-Class' Stereotype vs. Safari 16.4+ Standalone Push & ITP Exemption",
+      "side_a": {
+        "position": "Regular iOS Safari tabs evict IndexedDB/Service Workers after 7 days of inactivity and reject self-signed TLS certs.",
+        "citations": ["CIT-25", "CIT-26"]
+      },
+      "side_b": {
+        "position": "Pairing tailscale cert (trusted Let's Encrypt TLS) with iOS Home Screen installation grants an isolated container exempt from 7-day ITP eviction plus standard W3C Web Push over APNs.",
+        "citations": ["CIT-25", "CIT-26"]
+      },
+      "resolution": "Requires an explicit one-time 'Add to Home Screen' step on iOS, after which a self-hosted PWA is fully viable as a Tier-1 phone-only client before a native SwiftUI app exists.",
+      "impact_on_decision": "Strengthens H5's phased rollout by removing urgency for an immediate Day-1 iOS SwiftUI build.",
+      "grade_certainty": "high"
+    },
+    {
+      "id": "CONTRA-06",
+      "topic": "Slint 'Free for Open Source' vs. Apache-2.0 Distribution Compatibility",
+      "side_a": {
+        "position": "Slint offers a free GPLv3 tier for open-source apps and a free Royalty-Free tier for desktop/mobile/web apps.",
+        "citations": ["CIT-17"]
+      },
+      "side_b": {
+        "position": "GNU's compatibility matrix confirms combining Apache-2.0 code with GPLv3 requires distributing the combined work under GPLv3, while Slint's Royalty-Free tier applies to proprietary apps with mandatory attribution.",
+        "citations": ["CIT-17", "CIT-27"]
+      },
+      "resolution": "Slint cannot be shipped inside an Apache-2.0-distributed open-source binary without relicensing the combined distribution to GPLv3 or buying a commercial license.",
+      "impact_on_decision": "Excludes Slint under LA-5.",
+      "grade_certainty": "high"
+    },
+    {
+      "id": "CONTRA-07",
+      "topic": "Avalonia 12 Linux AT-SPI2 & MIT Core vs. Canvas Wasm & Zero Android Salvage",
+      "side_a": {
+        "position": "Avalonia 12 solves both Qt/Slint's licensing trap (MIT core) and CMP Desktop's Linux accessibility gap (native AT-SPI2).",
+        "citations": ["CIT-22", "CIT-23", "CIT-40"]
+      },
+      "side_b": {
+        "position": "Avalonia Browser Wasm still ships ~10-15 MB Brotli canvas payloads (failing LA-2), uses custom Skia widgets rather than native OS controls, and forces a full C# rewrite discarding flapboard/android/ (failing LA-3).",
+        "citations": ["CIT-40", "CIT-28"]
+      },
+      "resolution": "Avalonia 12 is the strongest unified H4 option for desktop-only .NET shops, but remains dominated by H5 for this project's Web/PWA + Android Compose salvage constraints.",
+      "impact_on_decision": "Keeps H4 rejected/dominated.",
+      "grade_certainty": "moderate"
+    }
+  ],
+  "prisma_accounting": {
+    "identified": 48,
+    "duplicates_removed": 0,
+    "screened": 48,
+    "blocked": 6,
+    "excluded_after_screening": 0,
+    "included": 42,
+    "reconciliation_check": "identified (48) - duplicates_removed (0) = screened (48); screened (48) - blocked (6) - excluded_after_screening (0) = included (42).",
+    "by_stage": {
+      "node_2_parallel_foraging": {
+        "new_accessible": 28,
+        "new_blocked": 5
+      },
+      "node_3_snowball_and_red_team": {
+        "inherited_accessible": 28,
+        "new_accessible": 14,
+        "inherited_blocked": 5,
+        "new_blocked": 1
+      }
+    }
+  },
+  "blocked_sources": [
+    {
+      "url": "https://github.com/mschulkind/flapboard",
+      "reason": "headless-exit--1 (private/inaccessible GitHub repository; no credentials/access in read-only sandbox)",
+      "fallback": "file:///workspace/BRIEF.md and file:///workspace/docs/roadmap.md documenting flapboard/android/ (:core Kotlin API/outbox + :app Compose screens)",
+      "node_encountered": "2_parallel_foraging",
+      "impact_on_certainty": "Downgrades CLM-13 (flapboard/android/ salvage value) to GRADE Low due to inability to inspect exact LOC and internal coupling."
+    },
+    {
+      "url": "https://blog.jetbrains.com/kotlin/2025/09/compose-multiplatform-1-9-0-released-compose-multiplatform-for-web-goes-beta/",
+      "reason": "headless-exit--1 (Cloudflare/headless browser block on JetBrains blog URL)",
+      "fallback": "https://github.com/JetBrains/compose-multiplatform/releases and https://kotlinlang.org/docs/multiplatform/compose-multiplatform-create-first-app.html",
+      "node_encountered": "2_parallel_foraging",
+      "impact_on_certainty": "Minimal; CMP Web Beta status and Wasm loading architecture verified via GitHub releases and official kotlinlang.org docs."
+    },
+    {
+      "url": "https://blog.jetbrains.com/kotlin/2026/01/compose-multiplatform-1-10-0-unified-preview-navigation-3-and-stable-compose-hot-reload/",
+      "reason": "headless-exit--1 (Cloudflare/headless browser block on JetBrains blog URL)",
+      "fallback": "https://github.com/JetBrains/compose-multiplatform/releases and search_web grounding summary",
+      "node_encountered": "2_parallel_foraging",
+      "impact_on_certainty": "Minimal; 1.10-1.11 release cadence verified directly via GitHub releases (CIT-06)."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/skiptools/skip/main/LICENSE",
+      "reason": "headless-exit--1 (HTTP/headless fetch error on raw GitHub LICENSE path)",
+      "fallback": "https://skip.dev/ and https://github.com/skiptools/skip (Apache-2.0 confirmed)",
+      "node_encountered": "2_parallel_foraging",
+      "impact_on_certainty": "Minimal; Apache-2.0 status confirmed directly on skip.dev (CIT-09) and github.com/skiptools/skip (CIT-41)."
+    },
+    {
+      "url": "https://v2.tauri.app/learn/security/capabilities/",
+      "reason": "headless-exit--1 (path moved/unavailable on v2.tauri.app)",
+      "fallback": "https://v2.tauri.app/ and https://github.com/tauri-apps/tauri/releases",
+      "node_encountered": "2_parallel_foraging",
+      "impact_on_certainty": "None on decision; Tauri v2 core architecture and Linux WebKitGTK behavior verified via CIT-10, CIT-11, CIT-12, and CIT-37."
+    },
+    {
+      "url": "https://github.com/JetBrains/compose-multiplatform/search?q=AT-SPI",
+      "reason": "search_web returned empty summary (no summary returned from GenerateContent)",
+      "fallback": "https://kotlinlang.org/docs/multiplatform/compose-accessibility.html (explicitly confirms Linux Desktop accessibility is not currently supported)",
+      "node_encountered": "3_snowball_and_red_team",
+      "impact_on_certainty": "Contributes to downgrading CLM-05 to GRADE Moderate (relies on search_web_grounding of official kotlinlang.org docs rather than raw GitHub issue search)."
+    }
+  ]
+}

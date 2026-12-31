@@ -1,0 +1,10 @@
+{
+  "id": "docs-check",
+  "label": "Vantage markdown and link check",
+  "command": ["just", "docs-check"],
+  "scope": "tree",
+  "tier": "fast",
+  "budget_ms": 10000,
+  "reads": [],
+  "offer": true
+}
