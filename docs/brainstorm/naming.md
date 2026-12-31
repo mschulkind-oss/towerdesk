@@ -1,16 +1,16 @@
 ---
 title: "Naming Brainstorm"
 date: 2026-12-30
-status: accepted
+status: draft
 tags: [naming, brainstorm]
-summary: "Candidate names and collision checks for the Operator Cockpit; Telltale selected."
+summary: "Candidate names and collision checks for the Operator Cockpit; reopened after handing Telltale to the lab notebook."
 vantage:
   status-chip: true
 ---
 
 # Naming Brainstorm
 
-> **Selected name: Telltale** — chosen from [Round 3](#multi-meaning-picks-like-pilotlight) on 2026-12-30.
+> **Reopened 2026-12-30:** **Telltale** is moving to the visual/media lab notebook (where "witness/proof mark left by an experiment" fits naturally). **Pilotlight** remains warm, though not self-describing enough on its own. Round 4 below focuses on **self-describing** Operator Cockpit names.
 
 These candidates optimize for a calm, non-corporate brand that fits an [Authoritative Approval](../glossary.md#authoritative-approval) surface across desktop, web, and mobile clients and reads cleanly as an open-source repository name.
 
@@ -25,6 +25,26 @@ These candidates optimize for a calm, non-corporate brand that fits an [Authorit
   - `Yardmaster` — 4 existing AI coding-agent / LLM projects on GitHub (including an AI coding-agent "Mission Control" desktop tray app).
   - `Signalbox` — 2 existing AI coding-agent dashboards on GitHub.
   - `Keyturn`, `Pitwall`, `Callbox`, `Lockkeeper`, and `Dockmaster` — each already taken by an AI agent approval, dashboard, or MCP tool on GitHub.
+  - `Pilothouse`, `SignalDesk`, `Switchdesk`, `Dispatchbox`, `Crewboard`, `Steerhouse`, `Fleet-Deck`, `PilotDeck`, `OpsDeck`, `Watchdeck`, `Runwatch`, and `Runboard` — each has an existing AI coding-agent dashboard, desk, or monitoring repo on GitHub (checked 2026-12-30).
+
+## Round 4 — Self-Describing Operator Cockpit Picks (Collision-Checked)
+
+These candidates prioritize immediate, self-describing clarity for a single-human Operator Cockpit across desktop, web, and phone, with zero AI coding-agent collisions on GitHub (checked 2026-12-30). Round 3's clean carry-overs (`Gateboard`, `Trackboard`, `Switchtower`, `Watchbox`, and `Blockpost`) also remain strong options.
+
+1. **Helmboard** — Direct sibling to *Flapboard* that literally says steering + board: the one control board where you hold the helm across every host and agent. Clean on GitHub with zero AI coding-agent collisions.
+2. **Clearboard** — Literally both the board where you clear/approve pending runs and the calm zero-backlog state you aim for. Self-describing, crisp, and a natural visual pair with *Flapboard*.
+3. **Watchdesk** — The single operator's desk for standing watch over autonomous fleets, active sessions, and pending approvals. Plain, grounded, and clean on GitHub (unlike *Watchdeck*).
+4. **Bridgedesk** — The command desk on the bridge where live telemetry, alerts, and steering converge for one human. Unmistakably a control station without aviation clichés or AI-agent collisions.
+5. **Fleetdesk** — Immediately self-describing: one desk to supervise your fleet of coding agents across local workstations and always-on remote hosts. Clean on GitHub (unlike *Fleet-Deck*).
+6. **Cueboard** — In live production, the cue board is where one director sees every ready cue and gives the firm "go" that launches the next move. Tactile, punchy, and free of AI-agent collisions on GitHub.
+7. **Helmstation** — The physical station at the helm—unmistakably an operator cockpit, calmer than *Flightdeck*, and free of Kubernetes Helm ambiguity. Clean on GitHub.
+8. **Bridgebox** — A compact, physical single-operator station in the *Watchbox* / *Signalbox* family that immediately says "command bridge in a box." Clean on GitHub.
+9. **Towerdesk** — Control-tower desk without aviation clichés: one calm vantage point clearing every active track and run. Clean on GitHub.
+10. **Yarddesk** — Direct clean cousin of *Yardmaster* (which had 4 AI collisions): the yard operations desk overseeing every active line, queue, and departure. Clean on GitHub.
+11. **Helmbox** — Compact, physical, and unmistakably about steering—a tighter sibling to *Watchbox* and *Signalbox*. Clean on GitHub.
+12. **Deckboard** — Direct sibling to *Flapboard* evoking the operator's live control deck across desktop, web, and phone. Clean on GitHub.
+13. **Conningdeck** — The naval deck where the officer of the deck has the conn (direct steering authority)—unmistakably authoritative human control. Clean on GitHub.
+14. **Clearbox** — Compact approval and clearance station in the *Watchbox* family: everything held enters the box, gets one human clearance, and rolls to completion. Clean on GitHub.
 
 ## Round 3 — Flapboard Siblings & Multi-Meaning Picks (Collision-Checked)
 
