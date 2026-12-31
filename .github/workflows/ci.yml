@@ -23,7 +23,7 @@ jobs:
         with:
           ref: ${{ inputs.sha || github.sha }}
 
-      - uses: extractions/setup-just@v2
+      - uses: extractions/setup-just@v4
 
       - name: Run read-only gate
         run: just check-ci
